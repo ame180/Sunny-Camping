@@ -47,7 +47,6 @@ services:
 
   mysql:
     image: ghcr.io/ame180/mariadb:12.3
-    platform: linux/amd64 # the image is published for amd64 only
     volumes:
       - .:/application
       - dbdata:/var/lib/mysql
@@ -68,7 +67,6 @@ services:
 
   mysql-test:
     image: ghcr.io/ame180/mariadb:12.3
-    platform: linux/amd64 # the image is published for amd64 only
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
       - MYSQL_DATABASE=sunnycamping_testing
