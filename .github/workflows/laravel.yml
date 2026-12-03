@@ -19,7 +19,7 @@ jobs:
 
     services:
       mysql-test:
-        image: library/mariadb:10.5
+        image: ghcr.io/ame180/mariadb:12.3
         env:
           MYSQL_ROOT_PASSWORD: 4puJQy4rfQ0Boo1qTZXh
           MYSQL_DATABASE: sunnycamping_testing
