@@ -17,7 +17,7 @@ RUN composer install --no-dev --no-scripts --optimize-autoloader --no-interactio
     && chmod +x /application/infrastructure/entrypoint-prod.sh
 
 
-FROM nginx:1.21 AS nginx
+FROM nginx:1.30 AS nginx
 
 WORKDIR /application
 
