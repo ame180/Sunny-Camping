@@ -46,17 +46,18 @@ services:
     restart: unless-stopped
 
   mysql:
-    image: library/mariadb:10.5
+    image: ghcr.io/ame180/mariadb:12.3
     volumes:
       - dbdata:/var/lib/mysql
     environment:
+      - MARIADB_AUTO_UPGRADE=1
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
       - MYSQL_DATABASE=${DB_DATABASE}
       - MYSQL_USER=${DB_USERNAME}
       - MYSQL_PASSWORD=${DB_PASSWORD}
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      start_period: 10s
+      start_period: 120s
       interval: 10s
       timeout: 5s
       retries: 3

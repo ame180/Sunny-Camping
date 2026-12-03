@@ -46,11 +46,12 @@ services:
       - "80:80"
 
   mysql:
-    image: library/mariadb:10.5
+    image: ghcr.io/ame180/mariadb:12.3
     volumes:
       - .:/application
       - dbdata:/var/lib/mysql
     environment:
+      - MARIADB_AUTO_UPGRADE=1
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
       - MYSQL_DATABASE=${DB_DATABASE}
       - MYSQL_USER=${DB_USERNAME}
@@ -65,7 +66,7 @@ services:
       - "3306:3306"
 
   mysql-test:
-    image: library/mariadb:10.5
+    image: ghcr.io/ame180/mariadb:12.3
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
       - MYSQL_DATABASE=sunnycamping_testing
